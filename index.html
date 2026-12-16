@@ -102,31 +102,15 @@
     <section class="showcase" aria-label="Vista previa y seguridad">
       <div class="preview-column">
         <figure class="preview-frame">
-          <img src="preview.webp" alt="Captura aprobada de TecnoCAM mostrando cámaras públicas en vivo" width="1600" height="900">
+          <div class="preview-screen">
+            <img class="preview-image preview-image--night" src="preview.webp" alt="Captura nocturna de TecnoCAM con el pino navideño del Monumento iluminado" width="1275" height="799">
+            <img class="preview-image preview-image--day" src="preview-dia.webp" alt="Captura diurna de TecnoCAM con Monumento Calle y otras cámaras públicas" width="1279" height="799">
+          </div>
         </figure>
 
-        <a class="secondary-download" href="https://github.com/TecnoNeuquen696/TecnoCAM-Descargas/releases/download/v0.2.1/TecnoCAM-v0.2.1-MultiCiudad-Portable.zip" aria-label="Descargar TecnoCAM Portable para PC">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M5 17.5V21h14v-3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Descargar para PC</span>
-        </a>
 
-        <section class="how-to-card" aria-labelledby="how-to-title">
-          <h2 id="how-to-title">Cómo usar TecnoCAM</h2>
-          <ol>
-            <li>Descargá el ZIP</li>
-            <li>Descomprimilo</li>
-            <li>Ejecutá TecnoCAM</li>
-          </ol>
-          <details class="technical-details" style="font-size: 13px; line-height: 1.45; text-align: left;">
-            <summary><strong>¿Windows muestra «Windows protegió su PC»?</strong></summary>
-            <p>Microsoft Defender SmartScreen puede mostrar este aviso cuando una aplicación descargada todavía no tiene suficiente reputación. El aviso de aplicación desconocida no significa por sí solo que se haya detectado malware.</p>
-            <p>Antes de continuar, verificá que descargaste TecnoCAM desde esta página oficial y que el SHA-256 del ZIP coincide con el publicado en la <a class="report-link" href="https://github.com/TecnoNeuquen696/TecnoCAM-Descargas/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer">release oficial</a>. Consultá también el informe de VirusTotal.</p>
-            <p>Si verificaste el archivo y decidís ejecutarlo, hacé clic en <strong>Más información</strong> y luego en <strong>Ejecutar de todas formas</strong>, si Windows ofrece esa opción.</p>
-            <p>Si el archivo no coincide, aparece una detección de amenaza o Windows no permite continuar, no lo ejecutes. No desactives SmartScreen ni el antivirus. Ante dudas, contactá a Tecno Neuquén.</p>
-          </details>
-        </section>
+
+
       </div>
 
       <aside class="trust-column">
@@ -166,8 +150,40 @@
           </details>
         </section>
       </aside>
+      <div class="preview-actions">
+        <div class="preview-view-controls">
+          <p class="preview-view-hint" id="preview-switch-hint"><span class="preview-hint-title">Tocá aquí para cambiar de vista</span><span class="preview-hint-down" aria-hidden="true">↓</span></p>
+          <fieldset class="preview-switch" aria-describedby="preview-switch-hint">
+          <legend>Vista de la captura</legend>
+          <label><input type="radio" name="preview-view" id="preview-select-day" value="day"><span>☀️ Vista diurna</span></label>
+          <label><input type="radio" name="preview-view" id="preview-select-night" value="night" checked><span>🌙 Vista nocturna</span></label>
+        </fieldset>
+        </div>
+        <a class="secondary-download" href="https://github.com/TecnoNeuquen696/TecnoCAM-Descargas/releases/download/v0.2.1/TecnoCAM-v0.2.1-MultiCiudad-Portable.zip" aria-label="Descargar TecnoCAM Portable para PC">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M5 17.5V21h14v-3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Descargar para PC</span>
+        </a>
+      </div>
     </section>
 
+    <div class="landing-bottom-row">
+        <section class="how-to-card" aria-labelledby="how-to-title">
+          <h2 id="how-to-title">Cómo usar TecnoCAM</h2>
+          <ol>
+            <li>Descargá el ZIP</li>
+            <li>Descomprimilo</li>
+            <li>Ejecutá TecnoCAM</li>
+          </ol>
+          <details class="technical-details" style="font-size: 13px; line-height: 1.45; text-align: left;">
+            <summary><strong>¿Windows muestra «Windows protegió su PC»?</strong></summary>
+            <p>Microsoft Defender SmartScreen puede mostrar este aviso cuando una aplicación descargada todavía no tiene suficiente reputación. El aviso de aplicación desconocida no significa por sí solo que se haya detectado malware.</p>
+            <p>Antes de continuar, verificá que descargaste TecnoCAM desde esta página oficial y que el SHA-256 del ZIP coincide con el publicado en la <a class="report-link" href="https://github.com/TecnoNeuquen696/TecnoCAM-Descargas/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer">release oficial</a>. Consultá también el informe de VirusTotal.</p>
+            <p>Si verificaste el archivo y decidís ejecutarlo, hacé clic en <strong>Más información</strong> y luego en <strong>Ejecutar de todas formas</strong>, si Windows ofrece esa opción.</p>
+            <p>Si el archivo no coincide, aparece una detección de amenaza o Windows no permite continuar, no lo ejecutes. No desactives SmartScreen ni el antivirus. Ante dudas, contactá a Tecno Neuquén.</p>
+          </details>
+        </section>
     <section class="social-card" aria-labelledby="social-title">
       <h2 id="social-title">Seguinos</h2>
       <div class="social-links">
@@ -185,6 +201,7 @@
         </a>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
