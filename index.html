@@ -48,7 +48,47 @@
   </script>
   <title>TecnoCAM – Cámaras en vivo de Neuquén y Cipolletti | Tecno Neuquén</title>
   <link rel="icon" href="assets/tecnocam.ico">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=421c19e">
+  <style>
+/* TCP-LANDING-REV-E-HF01: keep structural sizing in sync with HTML. */
+.showcase .preview-column > .preview-actions {
+  box-sizing: border-box;
+  width: 100%; max-width: 520px; min-width: 0;
+  flex: 0 0 auto; align-self: center; justify-self: center;
+  margin: 24px auto 0; gap: 8px;
+}
+.showcase .preview-actions .secondary-download {
+  box-sizing: border-box; width: 100%; max-width: none; margin: 0; order: 1;
+}
+@supports selector(:has(*)) {
+  .showcase .preview-actions .preview-view-controls { order: 0; }
+  .showcase .preview-actions .preview-view-controls,
+  .showcase .preview-actions .preview-switch { width: 100%; max-width: none; min-width: 0; }
+}
+.showcase .trust-column > .landing-bottom-row {
+  display: flex; flex-direction: column; align-items: stretch;
+  grid-column: 1 / -1; gap: 10px; margin: 0; min-width: 0;
+}
+.showcase .landing-bottom-row > .social-card,
+.showcase .landing-bottom-row > .how-to-card {
+  box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; min-height: 0; margin: 0;
+}
+@media (min-width: 901px) {
+  .showcase { align-items: start; }
+  .showcase .trust-column { align-content: start; }
+  .showcase .social-copy span { white-space: normal; overflow-wrap: anywhere; }
+  .showcase .landing-bottom-row > .social-card { order: 0; }
+  .showcase .landing-bottom-row > .how-to-card { order: 1; }
+}
+@media (max-width: 900px) {
+  .showcase .landing-bottom-row > .how-to-card { order: 0; }
+  .showcase .landing-bottom-row > .social-card { order: 1; }
+}
+@media (max-width: 720px) {
+  .showcase .preview-column > .preview-actions { margin-top: 14px; gap: 6px; }
+  .showcase .trust-column > .landing-bottom-row { order: 6; gap: 8px; }
+}
+  </style>
 </head>
 <body>
   <header class="site-header">
