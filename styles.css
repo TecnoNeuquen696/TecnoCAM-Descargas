@@ -2007,3 +2007,35 @@ body {
   .preview-hint-title { gap: 6px; }
   .landing-bottom-row .how-to-card, .landing-bottom-row .social-card { order: initial; }
 }
+
+/* TCP-LANDING-REV-E — compact independent desktop columns. */
+.preview-column > .preview-actions {
+  width: 100%;
+  min-width: 0;
+}
+.trust-column > .landing-bottom-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  grid-column: 1 / -1;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+}
+@media (min-width: 721px) {
+  .preview-column > .preview-actions { margin-top: 18px; }
+}
+@media (min-width: 901px) {
+  .showcase { align-items: start; }
+  .showcase .trust-column { align-content: start; }
+  .trust-column .social-copy span { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 900px) {
+  /* Retain the approved mobile visual order. */
+  .trust-column > .landing-bottom-row { gap: 8px; }
+  .trust-column .landing-bottom-row > .how-to-card { order: 0; }
+  .trust-column .landing-bottom-row > .social-card { order: 1; }
+}
+@media (max-width: 720px) {
+  .trust-column > .landing-bottom-row { order: 6; }
+}
