@@ -89,6 +89,22 @@
   .showcase .trust-column > .landing-bottom-row { order: 6; gap: 8px; }
 }
   </style>
+    <!-- TCP-ANALYTICS-01: optional statistics, no external tag before opt-in. -->
+    <style>
+      #tcp-stats { box-sizing: border-box; margin: 8px auto 10px; width: 100%; padding: 8px 12px; border: 1px solid rgba(18,206,255,.25); border-radius: 12px; background: #061b29; color: #d9e7ed; font: 12px/1.4 system-ui,sans-serif; text-align: left; }
+      #tcp-stats [hidden], #tcp-stats[hidden] { display: none !important; }
+      #tcp-stats p { margin: 0; }
+      #tcp-stats .tcp-stats-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px 12px; }
+      #tcp-stats .tcp-stats-copy { flex: 1 1 300px; min-width: 0; }
+      #tcp-stats .tcp-stats-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+      #tcp-stats button { font: 600 12px/1.3 system-ui,sans-serif; color: #d9e7ed; background: #0b2739; border: 1px solid #51859b; border-radius: 7px; padding: 7px 10px; cursor: pointer; min-height: 32px; }
+      #tcp-stats button:focus-visible, #tcp-stats a:focus-visible { outline: 2px solid #9defff; outline-offset: 2px; }
+      #tcp-stats a { color: #9defff; text-decoration: underline; }
+      #tcp-stats details { margin-top: 5px; }
+      #tcp-stats details p { margin-top: 5px; }
+      #tcp-stats summary { cursor: pointer; }
+      @media (max-width: 720px) { #tcp-stats button { min-height: 42px; } }
+    </style>
 </head>
 <body>
   <header class="site-header">
@@ -115,6 +131,116 @@
       <p class="platform"><span>Solo para PC</span><span>Windows 10 / 11</span><span>Sin instalación</span></p>
       <p class="usage-note">Sólo descomprimir y ejecutar <span aria-hidden="true">•</span> Próximamente para celular</p>
     </div>
+
+    <section id="tcp-stats" aria-label="Preferencias de estadísticas" hidden>
+      <div class="tcp-stats-row" id="tcp-stats-choice">
+        <p class="tcp-stats-copy"><strong>Estadísticas opcionales.</strong> Si aceptás, usamos Google Analytics para medir visitas y clics. Podés rechazar sin perder acceso a la descarga.</p>
+        <div class="tcp-stats-buttons"><button type="button" id="tcp-stats-accept">Aceptar estadísticas</button><button type="button" id="tcp-stats-reject">Rechazar</button></div>
+      </div>
+      <div class="tcp-stats-row" id="tcp-stats-saved" hidden><p id="tcp-stats-status" role="status"></p><button type="button" id="tcp-stats-change">Cambiar preferencias</button></div>
+      <details><summary>Privacidad de las estadísticas</summary><p>Tecno Neuquén usa las estadísticas para conocer el alcance de esta página. Al aceptar, Google Analytics recibe datos de navegación, dispositivo y clics, y puede usar cookies de medición. No enviamos números de contacto ni datos de formularios como parámetros de nuestros eventos. La preferencia se guarda en este navegador; las cookies de medición configuradas tienen una duración de hasta 90 días. Podés retirar tu permiso desde aquí. Contacto: redes de Tecno Neuquén en esta página. <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener noreferrer">Cómo trata Google los datos</a>.</p></details>
+    </section>
+    <script>
+    (() => {
+      'use strict';
+      const id = 'G-KHFN2KRCZN';
+      const key = 'tcp-landing-stats-v1';
+      const prefix = 'tecnocam_stats';
+      const path = '/TecnoCAM-Descargas/';
+      const canonical = 'https://tecnoneuquen696.github.io' + path;
+      const disable = 'ga-disable-' + id;
+      const el = name => document.getElementById('tcp-stats' + name);
+      const panel = el('');
+      if (!panel || location.origin !== new URL(canonical).origin || ![path, path + 'index.html'].includes(location.pathname)) return;
+      window[disable] = true;
+      let choice = null, started = false;
+      function readChoice() { try { const v = localStorage.getItem(key); if (!['accepted','rejected'].includes(v)) return null; if (v === 'accepted') localStorage.setItem(key,v); return v; } catch (_) { return null; } }
+      function saveChoice(value) { try { localStorage.setItem(key,value); return readChoice() === value; } catch (_) { return false; } }
+      function clearCookies() {
+        for (const entry of document.cookie.split(';')) {
+          const name = entry.split('=')[0].trim();
+          if (name.startsWith(prefix + '_') || name.startsWith('_' + prefix + '_')) {
+            document.cookie = name + '=; Max-Age=0; Path=' + path + '; SameSite=Lax; Secure';
+          }
+        }
+      }
+      function referrer() {
+        try {
+          const u = new URL(document.referrer);
+          const allowed = ['facebook.com','www.facebook.com','m.facebook.com','l.facebook.com','lm.facebook.com','instagram.com','www.instagram.com','l.instagram.com','web.whatsapp.com','wa.me','google.com','www.google.com','google.com.ar','www.google.com.ar','bing.com','www.bing.com','github.com'];
+          return u.protocol === 'https:' && allowed.includes(u.hostname) ? 'https://' + u.hostname + '/' : '';
+        } catch (_) { return ''; }
+      }
+      function gtag() { window.dataLayer.push(arguments); }
+      function event(name, params) {
+        if (choice !== 'accepted' || !started || window[disable]) return;
+        gtag('event', name, Object.assign({send_to:id,page_location:canonical,page_referrer:referrer()},params));
+      }
+      function start() {
+        if (started || choice !== 'accepted') return;
+        started = true;
+        window[disable] = false;
+        window.dataLayer = window.dataLayer || [];
+        gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+        gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+        gtag('js',new Date());
+        gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:prefix,cookie_domain:'none',cookie_path:path,cookie_expires:7776000,cookie_update:false,cookie_flags:'SameSite=Lax;Secure',page_location:canonical,page_referrer:referrer()});
+        event('page_view',{});
+        const tag = document.createElement('script');
+        tag.id = 'tcp-ga4-tag'; tag.async = true; tag.referrerPolicy = 'no-referrer';
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.appendChild(tag);
+      }
+      function render(saved = true) {
+        el('-choice').hidden = choice !== null;
+        el('-saved').hidden = choice === null;
+        el('-status').textContent = choice === 'accepted' ? 'Estadísticas: aceptadas' : 'Estadísticas: rechazadas';
+        if (!saved && choice !== null) el('-status').textContent = 'Estadísticas desactivadas. No pudimos guardar tu preferencia; revisá o borrá los datos de este sitio si es necesario.';
+      }
+      function apply(value, persist) {
+        if (value !== 'accepted') window[disable] = true;
+        const saved = persist ? saveChoice(value) : true;
+        choice = saved ? value : 'rejected';
+        if (choice === 'accepted') { if (started && window[disable]) { location.reload(); return; } start(); }
+        else {
+          window[disable] = true;
+          clearCookies();
+          if (!saved) { try { localStorage.removeItem(key); } catch (_) {} }
+          if (started) {
+            if (saved) { location.reload(); return; }
+            const tag = document.getElementById('tcp-ga4-tag');
+            if (tag) tag.remove();
+          }
+        }
+        render(saved);
+      }
+      el('-accept').addEventListener('click',() => { apply('accepted',true); el('-change').focus(); });
+      el('-reject').addEventListener('click',() => { apply('rejected',true); el('-change').focus(); });
+      el('-change').addEventListener('click',() => { el('-saved').hidden = true; el('-choice').hidden = false; el('-accept').focus(); });
+      window.addEventListener('storage',e => { if (e.key === key || e.key === null) apply(readChoice(),false); });
+      window.addEventListener('pageshow',e => { if (e.persisted) apply(readChoice(),false); });
+      const zip = 'https://github.com/TecnoNeuquen696/TecnoCAM-Descargas/releases/download/v0.2.1/TecnoCAM-v0.2.1-MultiCiudad-Portable.zip';
+      const targets = new Map([
+        ['https://www.instagram.com/tecno.neuquen/','instagram.com'],
+        ['https://www.facebook.com/Tecno.Neuquen.696/','facebook.com'],
+        ['https://wa.me/542995118157','wa.me'],
+        ['https://www.virustotal.com/gui/file/8344e11cc5cfd14435d922a55c3839132ddb2f1c242d53620d212c66a8265949','virustotal.com'],
+        ['https://github.com/TecnoNeuquen696/TecnoCAM-Descargas/releases/tag/v0.2.1','github.com']
+      ]);
+      function track(e) {
+        if (e.defaultPrevented || (e.type === 'auxclick' && e.button !== 1)) return;
+        const a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        if (a.href === zip) event('file_download',{file_name:'TecnoCAM-v0.2.1-MultiCiudad-Portable.zip',file_extension:'zip',link_domain:'github.com'});
+        else if (targets.has(a.href)) event('click',{outbound:true,link_domain:targets.get(a.href)});
+      }
+      document.addEventListener('click',track);
+      document.addEventListener('auxclick',track);
+      panel.hidden = false;
+      apply(readChoice(),false);
+    })();
+    </script>
+
 
     <section class="features" aria-label="Beneficios de TecnoCAM">
       <div class="feature">
