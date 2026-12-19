@@ -148,6 +148,28 @@
       const prefix = 'tecnocam_stats';
       const path = '/TecnoCAM-Descargas/';
       const canonical = 'https://tecnoneuquen696.github.io' + path;
+      function measuredLocation(search) {
+        const approved = [
+          ['instagram','social','navidad2026','perfil'],
+          ['facebook','social','navidad2026','publicacion'],
+          ['facebook','social','navidad2026','grupos'],
+          ['whatsapp','social','navidad2026','mensaje']
+        ];
+        const keys = ['utm_source','utm_medium','utm_campaign','utm_content'];
+        const values = Object.create(null);
+        try {
+          for (const pair of search.replace(/^\?/,'').split('&')) {
+            const eq = pair.indexOf('=');
+            const key = decodeURIComponent((eq < 0 ? pair : pair.slice(0,eq)).replace(/\+/g,' '));
+            if (!keys.includes(key)) continue;
+            if (Object.prototype.hasOwnProperty.call(values,key) || eq < 0) return canonical;
+            values[key] = decodeURIComponent(pair.slice(eq+1).replace(/\+/g,' '));
+          }
+        } catch (_) { return canonical; }
+        const match = approved.find(row => keys.every((key,i) => values[key] === row[i]));
+        return match ? canonical + '?' + keys.map((key,i) => key + '=' + match[i]).join('&') : canonical;
+      }
+      const analyticsLocation = measuredLocation(location.search);
       const disable = 'ga-disable-' + id;
       const el = name => document.getElementById('tcp-stats' + name);
       const panel = el('');
@@ -174,7 +196,7 @@
       function gtag() { window.dataLayer.push(arguments); }
       function event(name, params) {
         if (choice !== 'accepted' || !started || window[disable]) return;
-        gtag('event', name, Object.assign({send_to:id,page_location:canonical,page_referrer:referrer()},params));
+        gtag('event', name, Object.assign({send_to:id,page_location:analyticsLocation,page_referrer:referrer()},params));
       }
       function start() {
         if (started || choice !== 'accepted') return;
@@ -184,7 +206,7 @@
         gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
         gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
         gtag('js',new Date());
-        gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:prefix,cookie_domain:'none',cookie_path:path,cookie_expires:7776000,cookie_update:false,cookie_flags:'SameSite=Lax;Secure',page_location:canonical,page_referrer:referrer()});
+        gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:prefix,cookie_domain:'none',cookie_path:path,cookie_expires:7776000,cookie_update:false,cookie_flags:'SameSite=Lax;Secure',page_location:analyticsLocation,page_referrer:referrer()});
         event('page_view',{});
         const tag = document.createElement('script');
         tag.id = 'tcp-ga4-tag'; tag.async = true; tag.referrerPolicy = 'no-referrer';
